@@ -31,6 +31,22 @@ function addGoogleSongEditRules(document){
  }
  const meta=r.masterMeta ||= {},revision=meta.revision ||= {},revRoot='newData.parent().parent()',revLog=`${revRoot}.child('songEditLogs').child(newData.val())`;
  revision['.write']=grant(ADMIN,`(${GOOGLE}) && newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{1,80}$/) && !root.child('songEditLogs').child(newData.val()).exists() && ${revLog}.child('actorUid').val() === auth.uid && ${revLog}.child('editedAt').val() === now`);
+
+ // Signed-in members may add songs only together with an immutable audit record.
+ const creationLog="newData.parent().parent().child('songEditLogs').child(newData.child('_lastEditId').val())";
+ const creation=`(${GOOGLE}) && !data.exists() && newData.hasChildren(['title','artist','chordwiki','_editRevision','_lastEditId']) && newData.child('_editRevision').val() === 1 && ${creationLog}.child('songId').val() === ${songKey} && ${creationLog}.child('actorUid').val() === auth.uid && ${creationLog}.child('editedAt').val() === now`;
+ song['.write']=grant(ADMIN,creation);
+ const selfActions=`(${GOOGLE}) && newData.child('actorUid').val() === auth.uid && newData.child('editorUid').val() === auth.uid && (newData.child('action').val() === 'edit' || newData.child('action').val() === 'undo')`;
+ entry['.write']=`((${ADMIN}) || (${selfActions})) && !data.exists() && newData.exists()`;
+ r.songEditLogs['.read']=`(${ADMIN}) || ((${GOOGLE}) && query.orderByChild === 'songId' && query.equalTo != null)`;
+ r.songEditLogs['.indexOn']=['editedAt','songId'];
+ // Require each initial field to be represented by the same creation log.
+ song.$other={'.validate':'data.parent().exists()'};
+ for(const field of require('../song-change-core.js').fields){
+  const node=song[field] ||= {};
+  const bind=`data.parent().exists() || (newData.isString() && newData.val() === ${log}.child('changes/${field}/after').val())`;
+  if(!String(node['.validate']).includes(bind))node['.validate']='('+ (node['.validate']??true) +') && ('+bind+')';
+ }
  return document;
 }
 module.exports={addGoogleSongEditRules};

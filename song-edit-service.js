@@ -25,13 +25,23 @@
   updates['songEditLogs/'+logId]=log;updates['masterMeta/revision']=logId;
   return{updates,log};
  }
- async function save({database,songId,changes,actor,isAuthorized,log,action='edit'}){
+ async function save({database,songId,changes,actor,isAuthorized,log,action='edit',sourceLogId=''}){
   if(!isAuthorized())throw Error('Googleログイン状態を確認してください。');
   const before=(await database.ref('songs/'+songId).once('value')).val();
   if(!before)throw Error('編集対象の楽曲がありません。');
-  const result=prepare({songId,before,changes:log?inverse(before,log):changes,actor,action,sourceLogId:log?.id||'',logId:database.ref('songEditLogs').push().key,revision:database.ref().push().key,timestamp:{'.sv':'timestamp'}});
+  const result=prepare({songId,before,changes:log?inverse(before,log):changes,actor,action,sourceLogId:log?.id||sourceLogId,logId:database.ref('songEditLogs').push().key,revision:database.ref().push().key,timestamp:{'.sv':'timestamp'}});
   if(!isAuthorized())throw Error('Googleログイン状態が変わりました。');
   await database.ref().update(result.updates);return result;
  }
- return{labels,inverse,prepare,save};
+ async function create({database,values,actor,isAuthorized}){
+  if(!isAuthorized())throw Error('Googleログインしてください。');
+  const songId=database.ref('songs').push().key;
+  const changes=Object.fromEntries(core.fields.filter(key=>text(values[key])).map(key=>[key,{before:'',after:text(values[key])}]));
+  const result=prepare({songId,before:{},changes,actor,logId:database.ref('songEditLogs').push().key,revision:songId,timestamp:{'.sv':'timestamp'}});
+  if(!text(values.title)||!text(values.artist))throw Error('曲名とアーティストを入力してください。');
+  if(!isAuthorized())throw Error('ログイン状態が変わりました。');
+  await database.ref().update(result.updates);
+  return {...result,songId};
+ }
+ return{labels,inverse,prepare,save,create};
 });

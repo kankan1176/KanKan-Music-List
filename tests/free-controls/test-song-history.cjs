@@ -1,6 +1,6 @@
 /* Synthetic access tests; no real users or song records are read. */
 'use strict';
-const assert=require('node:assert/strict'),{initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing'),{ref,set,get,update,serverTimestamp}=require('firebase/database');
+const assert=require('node:assert/strict'),{initializeTestEnvironment,assertSucceeds,assertFails}=require('@firebase/rules-unit-testing'),{ref,set,get,update,serverTimestamp,query,orderByChild,equalTo}=require('firebase/database');
 const {mergeFreeRules}=require('../../scripts/free-control-rules.cjs'),service=require('../../song-edit-service.js');
 (async()=>{
  const original={rules:{'.read':false,'.write':false,songs:{'.read':true},admins:{$uid:{'.read':'auth != null && auth.uid === $uid'}},users:{$uid:{'.read':'auth != null && auth.uid === $uid','.write':'auth != null && auth.uid === $uid'}},publicProfiles:{'.read':true}}};
@@ -42,6 +42,21 @@ const {mergeFreeRules}=require('../../scripts/free-control-rules.cjs'),service=r
    await assertFails(update(ref(member),emptyTitle));
   }
   const unsafe=prepare(current,{chordwiki:{before:current.chordwiki,after:'javascript:alert(1)'}},'unsafe-url',{actor:{uid:'member'},editor:{uid:'member'},action:'edit'});await assertFails(update(ref(member),unsafe.updates));
+
+  // Creation and restoration are authenticated, atomic and auditable.
+  const created=service.prepare({songId:'created',before:{},changes:{title:{before:'',after:'New'},artist:{before:'',after:'Singer'},chordwiki:{before:'',after:'https://ja.chordwiki.org/wiki/New'}},actor:{uid:'member'},logId:'created-log',revision:'new',timestamp:serverTimestamp()});
+  for(const db of [anon,fake])await assertFails(update(ref(db),created.updates));
+  await assertSucceeds(update(ref(member),created.updates));
+  const historyQuery=db=>query(ref(db,'songEditLogs'),orderByChild('songId'),equalTo('created'));
+  await assertSucceeds(get(historyQuery(member)));
+  await assertFails(get(historyQuery(anon)));
+  const newSong=(await get(ref(member,'songs/created'))).val();
+  const revised=service.prepare({songId:'created',before:newSong,changes:{title:{before:'New',after:'Changed'}},actor:{uid:'member'},logId:'new-edit',revision:'r',timestamp:serverTimestamp()});
+  await assertSucceeds(update(ref(member),revised.updates));
+  const rollbackCurrent=(await get(ref(member,'songs/created'))).val();
+  const memberRestore=service.prepare({songId:'created',before:rollbackCurrent,changes:{title:{before:'Changed',after:'New'}},actor:{uid:'member'},action:'undo',logId:'member-restore',revision:'r',timestamp:serverTimestamp()});
+  await assertFails(update(ref(anon),memberRestore.updates));
+  await assertSucceeds(update(ref(member),memberRestore.updates));
   const request={songId:'song',requestedBy:'member',editorName:'Member',title:'Original',artist:'Another',status:'pending',createdAt:serverTimestamp(),changes:{artist:{before:'Another',after:'Proposed'}}};
   await assertSucceeds(set(ref(member,'songChangeRequests/song/member'),request));await assertFails(set(ref(context('guest','anonymous'),'songChangeRequests/song/guest'),{...request,requestedBy:'guest'}));
   const saved='users/member/songs/song';await assertSucceeds(update(ref(admin,saved),{key:3,parts:['🎤','🎹'],part:'🎤',liked:false}));assert.equal((await get(ref(member,saved+'/keep'))).val(),'private metadata');
