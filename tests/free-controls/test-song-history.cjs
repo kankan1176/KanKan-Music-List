@@ -45,6 +45,7 @@ const {mergeFreeRules}=require('../../scripts/free-control-rules.cjs'),service=r
 
   // Creation and restoration are authenticated, atomic and auditable.
   const created=service.prepare({songId:'created',before:{},changes:{title:{before:'',after:'New'},artist:{before:'',after:'Singer'},chordwiki:{before:'',after:'https://ja.chordwiki.org/wiki/New'}},actor:{uid:'member'},logId:'created-log',revision:'new',timestamp:serverTimestamp()});
+  created.updates['songs/created/id']='created';
   for(const db of [anon,fake])await assertFails(update(ref(db),created.updates));
   await assertSucceeds(update(ref(member),created.updates));
   const historyQuery=db=>query(ref(db,'songEditLogs'),orderByChild('songId'),equalTo('created'));

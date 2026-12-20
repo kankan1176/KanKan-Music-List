@@ -42,6 +42,7 @@ function addGoogleSongEditRules(document){
  r.songEditLogs['.indexOn']=['editedAt','songId'];
  // Require each initial field to be represented by the same creation log.
  song.$other={'.validate':'data.parent().exists()'};
+ song.id={'.validate':`newData.isString() && newData.val() === ${songKey}`};
  for(const field of require('../song-change-core.js').fields){
   const node=song[field] ||= {};
   const bind=`data.parent().exists() || (newData.isString() && newData.val() === ${log}.child('changes/${field}/after').val())`;
