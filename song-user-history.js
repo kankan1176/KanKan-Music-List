@@ -13,8 +13,8 @@
  dialog.addEventListener('close',()=>generation++);
  const button=document.createElement('button');button.type='button';button.textContent='編集履歴・過去の内容に戻す';
  document.getElementById('detailTitle').parentElement.append(button);
- auth.onAuthStateChanged(()=>{button.disabled=!isGoogleSongEditor();if(dialog.open){generation++;dialog.close();}});
- button.disabled=!isGoogleSongEditor();
+ auth.onAuthStateChanged(user=>{button.disabled=!user||user.isAnonymous;if(dialog.open){generation++;dialog.close();}});
+ button.disabled=!auth.currentUser||auth.currentUser.isAnonymous;
  button.onclick=async()=>{
   const user=auth.currentUser,songId=currentDetailSongId;
   if(!authorized(user)){alert('編集履歴の確認にはGoogleログインが必要です。');return;}
