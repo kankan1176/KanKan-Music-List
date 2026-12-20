@@ -3592,7 +3592,7 @@ html.entry-home body.sl-redesign .sl-home-update-list:focus-visible{outline:2px 
 html.entry-home body.sl-redesign .home-copyright{position:static!important;transform:none!important;margin:0!important;width:100%;text-align:center;white-space:normal;overflow-wrap:anywhere}
 @media (max-height:480px){html.entry-home body.sl-redesign .sl-home-brand img{display:none}html.entry-home body.sl-redesign .sl-home-brand-text{font-size:28px!important}html.entry-home body.sl-redesign .sl-home-visual{gap:8px!important}}
 </style>
-<script src="ui-translations.js?v=20261122-v260"></script>
+<script src="ui-translations.js?v=direct-history1"></script>
 <style id="translated-layout">
 html:not([lang="ja"]) .sl-help-nav button{white-space:normal;overflow-wrap:anywhere}html:not([lang="ja"]) .sl-dock-actions{min-width:0;max-width:48%}html:not([lang="ja"]) .sl-dock-actions button,html:not([lang="ja"]) .sl-dock-actions a{white-space:normal;height:auto;overflow-wrap:anywhere}html:not([lang="ja"]) .sl-home-update-list article{min-height:0}html:not([lang="ja"]) #setlistShareDialog label,html:not([lang="ja"]) #setlistShareDialog p{overflow-wrap:anywhere}
 </style>
@@ -7097,7 +7097,11 @@ body.sl-redesign #accountModal .modal{gap:16px 32px;align-content:start;grid-tem
                 status:'pending', createdAt:firebase.database.ServerValue.TIMESTAMP
             };
             const {type,requestedBy,status,createdAt,...values}=payload;
-            await SLSongEditService.create({database:db,values,actor:user,isAuthorized:isCurrent});
+            const registered=await SLSongEditService.create({database:db,values,actor:user,isAuthorized:isCurrent});
+            const added={...values,_id:registered.songId};
+            for(const [field,label]of Object.entries(REQUEST_EDIT_FIELDS))added[label]=values[field]??'';
+            added._searchText=SLSongSearch.text(added);
+            allData.push(added);
             if(!isCurrent())return;
             form.reset(); newCodeUrlInput.setCustomValidity('');
             document.getElementById('newCodeUrlCheck').textContent = '';
@@ -7106,6 +7110,7 @@ body.sl-redesign #accountModal .modal{gap:16px 32px;align-content:start;grid-tem
             document.body.classList.remove('sl-add-song-open');
             if (typeof slSyncUi === 'function') slSyncUi();
             document.getElementById('addSongModal').style.zIndex = '';
+            renderTable();showSongDetails(registered.songId);
         } catch (error) {
             console.error('楽曲追加の失敗',error);
             if(!isCurrent())return;

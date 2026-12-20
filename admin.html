@@ -33,7 +33,7 @@ const config={
       appId: "1:759342880820:web:9af0af755e35926a281261"
     };
 const firebaseApp=firebase.initializeApp(config);SLAppCheck.activate(firebaseApp);const auth=firebase.auth(),db=firebase.database();
-const $=id=>document.getElementById(id);let currentUser=null,roomsData={},deletingRoomId=null,bulkDeleting=false,sortKey='createdAt',sortDirection='desc',authVersion=0,requestFeed=null;
+const $=id=>document.getElementById(id);let currentUser=null,roomsData={},deletingRoomId=null,bulkDeleting=false,sortKey='createdAt',sortDirection='desc',authVersion=0;
 function message(text,error=false){$('message').textContent=text;$('message').classList.toggle('error',error)}
 function isAdminUser(u){return !!u&&!u.isAnonymous&&u.providerData?.some(p=>p.providerId==='google.com')}
 function formatDate(v){const n=Number(v);if(!Number.isFinite(n)||n<=0)return '不明';return new Date(n<1e11?n*1000:n).toLocaleString('ja-JP')}
@@ -146,7 +146,7 @@ document.querySelectorAll('th button.sort').forEach(button=>button.addEventListe
 $('bulkDeleteBtn').onclick=deleteAllEmptyRooms;
 $('loginBtn').onclick=async()=>{try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(e){message('ログインできませんでした。'+e.message,true)}};$('logoutBtn').onclick=()=>auth.signOut();$('refreshBtn').onclick=reload;
 auth.onAuthStateChanged(async u=>{
-  const version=++authVersion;requestFeed?.close();requestFeed=null;currentUser=null;newsVersion++;$('newsItems').replaceChildren();
+  const version=++authVersion;currentUser=null;newsVersion++;$('newsItems').replaceChildren();
   $('panel').hidden=true;$('requestDialog').close();$('logoutBtn').hidden=!u;$('loginBtn').hidden=!!u;
   if(!isAdminUser(u)){message('管理者のGoogleアカウントでログインしてください。');return}
   message('管理者権限を確認中…');
@@ -204,9 +204,9 @@ async function loadNews(){
   $('newsStatus').textContent='新着情報を取得しています…';$('newsItems').replaceChildren();
   const results=await Promise.allSettled([db.ref('songEditLogs').orderByChild('editedAt').limitToLast(30).once('value')]);
   if(currentUser!==user||version!==newsVersion)return;
-  const items=[],errors=[];
+  const items=[];
   if(results[0].status==='fulfilled')results[0].value.forEach(s=>{const v=s.val();items.push({time:v.editedAt,title:'楽曲編集：'+(v.songTitleAfter||v.songTitleBefore||v.songId),detail:(v.editorName||v.editorUid||'不明')+' ／ '+Object.keys(v.changes||{}).join('・'),open:()=>{$('requestDetail').textContent=JSON.stringify(v,null,2);$('requestActions').replaceChildren();$('reviewStatus').textContent='';if(!$('requestDialog').open)$('requestDialog').showModal();}})});
-  else errors.push('編集履歴: '+results[0].reason.message);
+  else {$('newsStatus').textContent='編集履歴を取得できません：'+results[0].reason.message;return;}
   items.sort((a,b)=>(Number(b.time)||0)-(Number(a.time)||0));
   for(const item of items.slice(0,30)){
     const article=document.createElement('article'),title=document.createElement('h3'),detail=document.createElement('p'),button=document.createElement('button');
@@ -214,7 +214,7 @@ async function loadNews(){
   }
   $('newsStatus').textContent=items.length?'新しい順に最大30件表示しています。':'新着情報はありません。';
 }
-$('refreshNewsBtn').onclick=()=>{requestFeed?.refresh();return Promise.allSettled([loadNews(),reload()]);};
+$('refreshNewsBtn').onclick=()=>{return Promise.allSettled([loadNews(),reload()]);};
 async function loadUsers(){
   $('usersStatus').textContent='公開ユーザープロフィールを取得しています…';$('userRows').replaceChildren();
   try{

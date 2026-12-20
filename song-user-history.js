@@ -3,7 +3,7 @@
  'use strict';
  const dialog=document.createElement('dialog');
  dialog.setAttribute('aria-labelledby','userSongHistoryTitle');
- dialog.style.cssText='max-width:760px;width:90vw;max-height:85vh;overflow:auto;background:var(--bg-color,#fff);color:var(--text-color,#222);border:1px solid #888;border-radius:12px;padding:20px';
+ dialog.style.cssText='box-sizing:border-box;overflow-wrap:anywhere;max-width:760px;width:90vw;max-height:85vh;overflow:auto;background:var(--bg-color,#fff);color:var(--text-color,#222);border:1px solid #888;border-radius:12px;padding:20px';
  dialog.innerHTML='<h2 id="userSongHistoryTitle">楽曲の編集履歴</h2><p role="status"></p><div class="history-records"></div><button type="button">閉じる</button>';
  document.body.append(dialog);
  const status=dialog.querySelector('p'),host=dialog.querySelector('.history-records');

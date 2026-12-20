@@ -5505,3 +5505,52 @@ Object.assign(window.SL_UI_TRANSLATIONS, {
     "zh-TW": "使用者設定、側邊選單圖示設定與說明支援英文、韓文和繁體中文，並改善說明搜尋及公開清單的語言沿用。"
   }
 });
+
+Object.assign(window.SL_UI_TRANSLATIONS, {
+  "編集履歴・過去の内容に戻す": {
+    "en": "History and restore",
+    "ko": "편집 이력 및 복원",
+    "zh-TW": "編輯紀錄與還原"
+  },
+  "この更新後の内容に戻す": {
+    "en": "Restore this version",
+    "ko": "이 버전으로 복원",
+    "zh-TW": "還原至此版本"
+  },
+  "この曲の履歴はまだありません。": {
+    "en": "No history for this song yet.",
+    "ko": "아직 이 곡의 이력이 없습니다.",
+    "zh-TW": "此歌曲尚無編輯紀錄。"
+  },
+  "履歴を読み込み中…": {
+    "en": "Loading history…",
+    "ko": "이력을 불러오는 중…",
+    "zh-TW": "正在載入紀錄…"
+  },
+  "楽曲を公開マスターへ登録し、履歴に記録しました。": {
+    "en": "Song added to the public catalog and history.",
+    "ko": "공개 마스터에 곡을 등록하고 이력에 기록했습니다.",
+    "zh-TW": "歌曲已加入公開主檔並記錄至歷程。"
+  },
+  "シェアリスコアに未登録の楽曲を、公開マスターへ登録できます。": {
+    "en": "Add a missing song directly to the public catalog.",
+    "ko": "미등록 곡을 공개 마스터에 바로 등록할 수 있습니다.",
+    "zh-TW": "可將尚未收錄的歌曲直接加入公開主檔。"
+  },
+  "この更新後の楽曲情報に戻しますか？復元操作も履歴に記録されます。": {
+    "en": "Restore this version? The restoration will also be recorded.",
+    "ko": "이 버전으로 복원할까요? 복원 작업도 이력에 기록됩니다.",
+    "zh-TW": "要還原至此版本嗎？還原操作也會保留紀錄。"
+  },
+  "過去の内容へ戻し、履歴に記録しました。": {
+    "en": "Version restored and recorded in history.",
+    "ko": "이전 내용으로 복원하고 이력에 기록했습니다.",
+    "zh-TW": "已還原並記錄至歷程。"
+  }
+});
+
+Object.assign(window.SL_UI_TRANSLATIONS,{
+ '新規楽曲追加':{en:'Add a new song',ko:'새 곡 추가','zh-TW':'新增歌曲'},
+ '公開マスターへ登録':{en:'Add to public catalog',ko:'공개 마스터에 등록','zh-TW':'加入公開主檔'},
+ '楽曲を登録しています…':{en:'Adding song…',ko:'곡을 등록하는 중…','zh-TW':'正在新增歌曲…'}
+});
