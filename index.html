@@ -3666,8 +3666,8 @@ body.sl-redesign #accountModal .modal{width:min(1080px,100%)!important;max-width
 <link rel="stylesheet" href="compact-lists.css?v=20261108-2">
 <link rel="stylesheet" href="list-density.css?v=20261109-titlefix">
 <script src="list-density.js?v=20261122-wheel3"></script>
-<link rel="stylesheet" href="song-detail.css?v=20261109-3">
-<script src="song-detail.js?v=20261109-3" defer></script>
+<link rel="stylesheet" href="song-detail.css?v=fit2">
+<script src="song-detail.js?v=fit2" defer></script>
 <link rel="stylesheet" href="spreadsheet-settings.css?v=20261113-sync2">
 <script src="sheet-sync-core.js?v=20261113-sync2" defer></script>
 <script src="sheet-sync-service.js?v=20261113-sync2" defer></script>
@@ -4565,6 +4565,7 @@ body.sl-redesign #accountModal .modal{gap:16px 32px;align-content:start;grid-tem
   <div class="sl-detail-tabs" role="tablist" aria-label="楽曲詳細の表示項目">
    <button type="button" id="detailInfoTab" role="tab" aria-selected="true" aria-controls="detailInfoPane" onclick="SLDetailView.tab('info')">楽曲情報</button>
    <button type="button" id="detailPlayTab" role="tab" aria-selected="false" aria-controls="detailPlayPane" tabindex="-1" onclick="SLDetailView.tab('play')">演奏・登録</button>
+   <button type="button" id="detailMembersTab" role="tab" aria-selected="false" aria-controls="detailMembersPane" tabindex="-1" onclick="SLDetailView.tab('members')">メンバー</button>
   </div>
   <div class="sl-detail-columns">
    <section id="detailInfoPane" class="sl-detail-info" aria-labelledby="detailInfoHeading">
@@ -4572,7 +4573,7 @@ body.sl-redesign #accountModal .modal{gap:16px 32px;align-content:start;grid-tem
     <dl class="sl-detail-credits"><div><dt>作詞</dt><dd id="detailLyricist"></dd></div><div><dt>作曲</dt><dd id="detailComposer"></dd></div><div><dt>編曲</dt><dd id="detailArranger"></dd></div></dl>
     <section id="detailGenreSection"><h3>ジャンル</h3><div class="sl-detail-tags"><span id="detailGenre1"></span><span id="detailGenre2"></span><span id="detailGenre3"></span><span id="detailGenre4"></span><span id="detailGenre5"></span><span id="detailGenre6"></span></div></section>
     <section id="detailTieupSection"><h3>タイアップ・作品名</h3><p id="detailTieup"></p></section>
-    <button type="button" id="detailSongEditBtn" onclick="openSongEditRequestModal()">✎ 楽曲情報を編集</button>
+    <div class="sl-detail-actions"><button type="button" id="detailSongEditBtn" onclick="openSongEditRequestModal()">✎ 楽曲情報を編集</button></div>
    </section>
    <section id="detailPlayPane" class="sl-detail-play" aria-labelledby="detailPlayHeading">
     <h3 id="detailPlayHeading">演奏・マイリスト</h3>
@@ -4584,8 +4585,9 @@ body.sl-redesign #accountModal .modal{gap:16px 32px;align-content:start;grid-tem
     <p id="detailNoScore" class="sl-detail-note" hidden>この曲のChordWiki URLは未登録です。</p>
     <div id="detailPersonalEdit" style="display:none;"><h3>マイリスト登録</h3><div id="detailPersonalControls"></div><p class="sl-detail-note">Key・担当パートは自分用に保存されます。</p></div>
     <p id="detailLoginNote" class="sl-detail-note" hidden>マイリストの登録にはGoogleログインが必要です。</p>
-    <div id="detailRoomShared"><h3>ルーム内の登録メンバー</h3><div id="detailRoomMembers"></div></div>
+
    </section>
+   <section id="detailMembersPane" aria-labelledby="detailMembersHeading"><h3 id="detailMembersHeading">ルーム内の登録メンバー</h3><div id="detailRoomShared"><div id="detailRoomMembers"></div></div><nav id="detailMemberPages" aria-label="メンバーのページ"><button type="button" id="detailMemberPrev" aria-label="前のページ">←</button><span id="detailMemberPage"></span><button type="button" id="detailMemberNext" aria-label="次のページ">→</button></nav></section>
   </div>
  </div>
 </div>
@@ -10253,7 +10255,7 @@ window.SLSheetBridge={
 };
 </script>
 
-<script src="song-user-history.js?v=1"></script></body>
+<script src="song-user-history.js?v=fit2"></script></body>
 </html>
 
 

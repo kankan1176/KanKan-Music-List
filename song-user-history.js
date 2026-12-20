@@ -12,7 +12,7 @@
  dialog.querySelector('button').onclick=()=>dialog.close();
  dialog.addEventListener('close',()=>generation++);
  const button=document.createElement('button');button.type='button';button.textContent='編集履歴・過去の内容に戻す';
- document.getElementById('detailTitle').parentElement.append(button);
+ document.querySelector('#songDetailsModal .sl-detail-actions').append(button);
  auth.onAuthStateChanged(user=>{button.disabled=!user||user.isAnonymous;if(dialog.open){generation++;dialog.close();}});
  button.disabled=!auth.currentUser||auth.currentUser.isAnonymous;
  button.onclick=async()=>{

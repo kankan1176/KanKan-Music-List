@@ -88,3 +88,109 @@ body.sl-redesign.theme-white #songDetailsModal .detail-part-icons svg.sl-instrum
 
 
 #songDetailsModal .detail-part-icons button{min-height:54px}
+
+/* Fixed-height heading and compact panes keep the detail dialog within the viewport. */
+body.sl-redesign #songDetailsModal .sl-detail{display:flex;flex-direction:column;height:min(720px,calc(100dvh - 28px));max-height:calc(100dvh - 28px);overflow:hidden!important}
+#songDetailsModal .sl-detail-header{flex:none;padding:14px 24px 12px;gap:16px;align-items:center}
+#songDetailsModal .sl-detail-eyebrow{margin:0 0 4px;font-size:12px}
+body.sl-redesign #songDetailsModal #detailTitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.6em;font-size:26px!important;line-height:1.3!important;margin:0 40px 4px 0!important}
+body.sl-redesign #songDetailsModal #detailArtist{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.8em;line-height:1.4!important;font-size:16px!important}
+#songDetailsModal .sl-detail-badges{padding:0;flex:none;max-width:190px}
+#songDetailsModal .sl-detail-tabs{display:flex!important;flex:none;gap:8px;padding:8px 24px 0}
+#songDetailsModal .sl-detail-tabs button{min-height:34px;padding:6px 12px;font-size:13px}
+#songDetailsModal .sl-detail-columns{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:14px 24px;gap:20px;overflow:hidden}
+#songDetailsModal .sl-detail-info{min-height:0;gap:12px}
+body.sl-redesign #songDetailsModal h3{font-size:16px!important;margin:0 0 8px!important}
+body.sl-redesign #songDetailsModal .sl-detail-info>h3{margin-bottom:0!important}
+#songDetailsModal .sl-detail-credits>div{padding:6px 0}
+#songDetailsModal dd{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#songDetailsModal .sl-detail-tags{gap:5px;max-height:94px;overflow:hidden}
+#songDetailsModal .sl-detail-tags>span{max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:12px;padding:3px 8px}
+body.sl-redesign #songDetailsModal #detailTieup{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:13px!important;line-height:1.4}
+#songDetailsModal .sl-detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+#songDetailsModal .sl-detail-actions button,#songDetailsModal #detailSongEditBtn{margin:0;min-height:34px;padding:6px 10px;font-size:12px}
+#songDetailsModal .sl-detail-play{padding:14px;min-height:0}
+#songDetailsModal .sl-detail-label{font-size:14px;margin-bottom:5px}
+#songDetailsModal #detailKeyPicker select{min-height:36px;font-size:14px}
+body.sl-redesign #songDetailsModal .sl-detail-note{font-size:11px!important;line-height:1.4!important;margin:5px 0 0!important}
+#songDetailsModal #detailKeyLink{padding:9px;font-size:14px;margin-top:8px}
+#songDetailsModal #detailPersonalEdit{margin-top:12px;padding-top:12px}
+#songDetailsModal #detailPersonalControls{gap:8px}
+#songDetailsModal .my-register-btn{min-height:34px;padding:5px 18px;font-size:13px}
+#songDetailsModal .detail-part-icons button{min-height:50px}
+#songDetailsModal #detailMembersPane{display:none;min-width:0;grid-column:1/-1}
+#songDetailsModal[data-detail-tab=members] #detailMembersPane{display:block}
+#songDetailsModal[data-detail-tab=members] #detailInfoPane,#songDetailsModal[data-detail-tab=members] #detailPlayPane{display:none!important}
+#songDetailsModal #detailRoomMembers .member-row{padding:12px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid var(--border-color)}
+#songDetailsModal #detailMemberPages{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px}
+#songDetailsModal #detailMemberPages button{min-width:40px;min-height:36px}
+@media(min-width:1101px) and (min-height:761px){
+ #songDetailsModal #detailPlayTab{display:none}
+ #songDetailsModal:not([data-detail-tab=members]) #detailInfoPane,#songDetailsModal:not([data-detail-tab=members]) #detailPlayPane{display:flex!important;flex-direction:column}
+}
+@media(max-width:1100px),(max-height:760px){
+ #songDetailsModal .sl-detail-columns{display:block}
+ #songDetailsModal:not([data-detail-tab=info]) #detailInfoPane,#songDetailsModal:not([data-detail-tab=play]) #detailPlayPane{display:none!important}
+ #songDetailsModal #detailInfoPane{height:100%}
+ #songDetailsModal .sl-detail-tabs button{flex:1}
+}
+@media(max-width:760px){
+ #songDetailsModal .sl-detail-header{display:flex;padding:12px 16px;gap:10px}
+ #songDetailsModal .sl-detail-badges{display:flex;flex-direction:column;max-width:95px}
+ #songDetailsModal .sl-detail-badges>span{font-size:10px;padding:4px 6px}
+ #songDetailsModal .sl-detail-tabs{padding:6px 14px 0}
+ #songDetailsModal .sl-detail-columns{padding:12px 14px}
+ body.sl-redesign #songDetailsModal #detailTitle{font-size:22px!important}
+ body.sl-redesign #songDetailsModal #detailArtist{font-size:14px!important}
+ #songDetailsModal .detail-part-icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-height:650px){
+ #songDetailsModal .sl-detail-header{padding:8px 16px}
+ body.sl-redesign #songDetailsModal #detailTitle{height:1.3em;-webkit-line-clamp:1;font-size:22px!important}
+ body.sl-redesign #songDetailsModal #detailArtist{height:1.4em;-webkit-line-clamp:1;font-size:14px!important}
+ #songDetailsModal .sl-detail-info{gap:8px}
+ #songDetailsModal .sl-detail-tags{max-height:62px}
+}
+
+#songDetailsModal .sl-detail-subpages{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px;flex:none}
+#songDetailsModal .sl-detail-subpages button{min-width:38px;min-height:30px;padding:3px 8px}
+@media(max-height:700px){
+ #songDetailsModal .sl-detail-info{gap:8px}
+ #songDetailsModal .sl-detail-credits>div{padding:5px 0}
+ #songDetailsModal .sl-detail-play{padding:10px}
+ #songDetailsModal #detailPersonalEdit{margin-top:0;padding-top:0;border:0}
+ #songDetailsModal #detailKeyStatus{display:none}
+}
+@media(max-height:500px){
+ #songDetailsModal .detail-part-icons{grid-template-columns:repeat(8,minmax(0,1fr))}
+ #songDetailsModal .detail-part-icons button{min-height:40px}
+ #songDetailsModal .detail-part-icons svg.sl-instrument-illustration{width:22px;height:22px}
+ #songDetailsModal .sl-part-caption{font-size:8px}
+ #songDetailsModal #detailRoomMembers .member-row{padding:6px 0}
+ #songDetailsModal #detailMemberPages{margin-top:6px}
+ body.sl-redesign #songDetailsModal h3{font-size:14px!important;margin-bottom:5px!important}
+}
+@media(max-height:500px){
+ #songDetailsModal .sl-detail-header{padding:6px 14px}
+ #songDetailsModal .sl-detail-eyebrow{display:none}
+ body.sl-redesign #songDetailsModal #detailTitle{font-size:20px!important}
+ body.sl-redesign #songDetailsModal #detailArtist{font-size:12px!important}
+ #songDetailsModal .sl-detail-columns{padding:8px 14px}
+ #songDetailsModal .sl-detail-info{gap:4px}
+ #songDetailsModal .sl-detail-credits{font-size:12px}
+ #songDetailsModal .sl-detail-credits>div{padding:2px 0}
+ #songDetailsModal .sl-detail-actions{gap:4px}
+ #songDetailsModal .sl-detail-actions button,#songDetailsModal #detailSongEditBtn{min-height:28px;padding:3px 8px;font-size:11px}
+ #songDetailsModal .sl-detail-subpages{margin-top:4px}
+ #songDetailsModal .sl-detail-subpages button{min-height:26px}
+ #songDetailsModal #detailKeyPicker select{min-height:28px;font-size:12px}
+ #songDetailsModal #detailKeyArea>.sl-detail-note{display:none}
+ #songDetailsModal #detailKeyLink{padding:5px;margin-top:4px;font-size:12px}
+}
+#songDetailsModal .sl-detail-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}
+@media(max-height:500px){
+ #songDetailsModal .sl-detail-tags>span{font-size:10px;line-height:1.2;padding:2px 6px}
+ #songDetailsModal .sl-detail-subpages button,#songDetailsModal .sl-detail-actions button{box-sizing:border-box}
+ #songDetailsModal #detailPersonalEdit>h3{display:none}
+ #songDetailsModal #detailPersonalEdit>.sl-detail-note{display:none}
+}
